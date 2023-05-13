@@ -73,18 +73,18 @@ To build the firmware, first you need to [set up the Pico C SDK](https://datashe
 (Chapter 2.), than download and unpack the sources:
 
 ```
-$ wget https://github.com/sghctoma/sst/XXX -O ~/sst-firmware.zip
+$ wget https://github.com/sghctoma/sst/releases/download/v0.1.0-alpha/firmware-src.zip -O ~/firmware-src.zip
 $ cd ~/
-$ unzip sst-firmware.zip
+$ unzip firmware-src.zip
 ```
 
 If you have made changes to the default schematic, you need to adjust GPIOs in
-`~/sst-firmware/pico-w/include/pin_config` accordingly, than you can build the
+`~/firmware/pico-w/include/pin_config.h` accordingly, than you can build the
 firmware:
 
 ```
-$ mkdir ~/sst-firmware/build
-$ cd ~sst-firmware/build
+$ mkdir ~/firmware/build
+$ cd ~/firmware/build
 $ cmake ..
 $ make -j4
 ```
@@ -95,7 +95,7 @@ the command block above need to be changed to `cmake -DDISP_PROTO=SPI ..`.
 When it's done, you can upload the firmware with the following command:
 
 ```
-$ sudo picotool load sufni-suspension-telemetry.uf2
+$ sudo picotool load ~/firmware/pico-w/build/sufni-suspension-telemetry.uf2
 ```
 
 Windows
