@@ -1,0 +1,103 @@
+Intro
+=====
+
+The DAQ unit collects data from the sensors, and stores them on a MicroSD
+card. The card is also used to store a configuration file in the root directory
+called `CONFIG` with the following default content:
+
+```
+SSID=sst
+PSK=changemeplease
+NTP_SERVER=pool.ntp.org
+SST_SERVER=40.68.254.87
+SST_SERVER_PORT=557
+```
+
+These default values are also used when the configuration file does not exist.
+
+When started, the display will show a status page with
+
+ - the current time,
+ - battery status,
+ - sensor indicators.
+ 
+A ***long press of the right button*** will initiate a time synchronization with
+the time server specified as `NTP_SERVER`. This is done via a WiFi connection
+for which the network name and password are specified in the config file as
+well (`SSID` and `PSK`).
+
+A ***short left press*** will start a session, during which the display will show
+which of the two sensors are available (e.g. "`REC:F|S`" for both, "`REC:F|.`" for
+fork only). A second ***short left press*** will end the session.
+
+A ***long left press*** will try to upload all not yet uploaded sessions to the
+server specified by `SST_SERVER` and `SST_SERVER_PORT` (default values are my
+own server). The session file currently uploading is shown on the display, and
+there is a summary at end of the process showing how many sessions the unit
+tried to upload (" `A:n`"), and how many of those were a success ("`S:m`").
+
+A ***short right press*** will send the unit to a low-energy sleep mode, from
+which another ***short right press*** wakes it up.
+
+If the unit is connected to a computer via USB, it will act as a mass storage
+device, and gives read-write access to the content of the MicroSD card. During
+this, the display will show "`MSC MODE`".
+
+Building the hardware
+=====================
+
+TODO
+
+Components list:
+
+ - Raspberry Pi Pico W
+ - SSD1306 OLED display (I2C or SPI)
+ - MicroSD card reader (SPI)
+ - DS3231 RTC unit (I2C)
+ - A battery charger unit (based on e.g. TP4056)
+ - Battery (I'm using a 18350 lithium-ion battery)
+ - A P-channel MOSFET (DMG2305UX recommended by Raspberry)
+ - Two push buttons
+ - One switch (to cut main power)
+
+![schematic](pics/sst-kicad.png)
+
+Building the firmware
+=====================
+
+Linux
+-----
+
+To build the firmware, first you need to [set up the Pico C SDK](https://datasheets.raspberrypi.com/pico/getting-started-with-pico.pdf)
+(Chapter 2.), than download and unpack the sources:
+
+```
+$ wget https://github.com/sghctoma/sst/XXX -O ~/sst-firmware.zip
+$ cd ~/
+$ unzip sst-firmware.zip
+```
+
+If you have made changes to the default schematic, you need to adjust GPIOs in
+`~/sst-firmware/pico-w/include/pin_config` accordingly, than you can build the
+firmware:
+
+```
+$ mkdir ~/sst-firmware/build
+$ cd ~sst-firmware/build
+$ cmake ..
+$ make -j4
+```
+
+The firmware is built for I2C displays by default. To use SPI, the third line in
+the command block above need to be changed to `cmake -DDISP_PROTO=SPI ..`.
+
+When it's done, you can upload the firmware with the following command:
+
+```
+$ sudo picotool load sufni-suspension-telemetry.uf2
+```
+
+Windows
+-------
+
+TODO
