@@ -1,7 +1,5 @@
-Quickstart guide
-----------------
-
-### Backend
+Backend
+=======
 
 The simplest way to set up the backend is to use Docker. This guide will use
 Debian as the host operating system. *Installing the backend on operating
@@ -58,7 +56,8 @@ $ sudo docker logs sst_dashboard_1
 You should look for the line that starts with `GENERATED INITIAL ACCOUNT` in the
 output.
 
-### Data Acquisition Unit
+Data Acquisition Unit
+=====================
 
 Please refer to XXX wiki page on building the hardware and firmware. When
 everything is ready, you should change the configuration (`CONFIG` file in the
@@ -80,7 +79,8 @@ backend. It will not succeed, because we have not yet created any bike setups,
 but this attempt will record the unit's unique ID, so we will later be able to 
 select it when we create our setup. You can turn off the unit for now.
 
-### Dashboard
+Dashboard
+=========
 
 When you open the web interface in your browser, you will be presented with an
 almost empty black page. Click on the "user" icon in the top right corner, and
