@@ -59,10 +59,11 @@ output.
 Data Acquisition Unit
 =====================
 
-Please refer to XXX wiki page on building the hardware and firmware. When
-everything is ready, you should change the configuration (`CONFIG` file in the
-root of the MicroSD card) to include credentials for your WiFi network, and
-backend server address. It should look like something like this:
+Please refer to the [02 Data Acquisition Unit](https://github.com/sghctoma/sst/wiki/02-Data-Acquisition-Unit)
+wiki page on building the hardware and firmware. When everything is ready, you
+should change the configuration (`CONFIG` file in the root of the MicroSD
+card) to include credentials for your WiFi network, and backend server
+address. It should look like something like this:
 
 ```
 SSID=sst
@@ -111,9 +112,32 @@ We need to give some information on the bike itself as well. Head angle and
 suspension strokes are self-explanatory, and the leverage ratio should be given
 as a CSV files that contains either wheel travel - leverage ratio, or shock
 travel - wheel travel data. The headers for these columns should be `Wheel_T`,
-`Leverage_R`, and `Shock_T`. See XXX for samples. One way to get this data is
-processing leverage ratio graphs found on the internet with e.g.
-[graphreader.com](http://www.graphreader.com/).
+`Leverage_R`, and `Shock_T`. For example, the following are valid formats:
+
+```csv
+Wheel_T;Leverage_R
+0;3.18
+1;3.173
+
+...
+
+173;2.368
+174;2.366
+```
+
+```csv
+Shock_T;Wheel_T
+0;0
+0.374131533313904;1
+
+...
+
+65.5780055537117;153
+66.1151178206595;154
+```
+
+One way to get this data is processing leverage ratio graphs found on the
+internet with e.g. [graphreader.com](http://www.graphreader.com/).
 
 With all the information filled in, you can click on the `Submit` button, and
 you are now ready to upload sessions from your DAQ. 

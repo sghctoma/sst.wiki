@@ -8,8 +8,10 @@ purposes.
 ![dashboard](pics/dashboard.png)
 
 The title bar shows the name and start time of the currently loaded session,
-while the main area is used to display various graphs / plots for it. Sessions
-can be loaded by clicking on the "hamburger" icon int the upper left corner.
+while the main area is used to display various graphs / plots for it.
+
+Sessions can be loaded by clicking on the "hamburger" icon in the upper left
+corner.
 
 Toolbar
 =======

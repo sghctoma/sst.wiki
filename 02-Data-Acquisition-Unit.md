@@ -54,6 +54,7 @@ Components list:
  - SSD1306 OLED display (I2C or SPI)
  - MicroSD card reader (SPI)
  - DS3231 RTC unit (I2C)
+ - 2 AS5600 magnetic rotary encoders
  - A battery charger unit (based on e.g. TP4056)
  - Battery (I'm using a 18350 lithium-ion battery)
  - A P-channel MOSFET (DMG2305UX recommended by Raspberry)
