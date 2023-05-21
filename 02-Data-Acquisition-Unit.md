@@ -9,7 +9,7 @@ called `CONFIG` with the following default content:
 SSID=sst
 PSK=changemeplease
 NTP_SERVER=pool.ntp.org
-SST_SERVER=40.68.254.87
+SST_SERVER=sst.sghctoma.com
 SST_SERVER_PORT=557
 ```
 
@@ -17,9 +17,11 @@ These default values are also used when the configuration file does not exist.
 
 When started, the display will show a status page with
 
- - the current time,
+ - the current time (UTC),
  - battery status,
  - sensor indicators.
+
+![daq unit](pics/daq.jpg) 
  
 A ***long press of the right button*** will initiate a time synchronization with
 the time server specified as `NTP_SERVER`. This is done via a WiFi connection
@@ -32,9 +34,9 @@ fork only). A second ***short left press*** will end the session.
 
 A ***long left press*** will try to upload all not yet uploaded sessions to the
 server specified by `SST_SERVER` and `SST_SERVER_PORT` (default values are my
-own server). The session file currently uploading is shown on the display, and
-there is a summary at end of the process showing how many sessions the unit
-tried to upload (" `A:n`"), and how many of those were a success ("`S:m`").
+own server). During this, the display will show the total number of files to
+upload, which of them is currently being processed, and how many sessions failed
+to import. This status page remains for 3 seconds after upload is finished.
 
 A ***short right press*** will send the unit to a low-energy sleep mode, from
 which another ***short right press*** wakes it up.
@@ -51,7 +53,7 @@ TODO
 Components list:
 
  - Raspberry Pi Pico W
- - SSD1306 OLED display (I2C or SPI)
+ - SSD1306 OLED display (I2C by default, but can be configured for SPI)
  - MicroSD card reader (SPI)
  - DS3231 RTC unit (I2C)
  - 2 AS5600 magnetic rotary encoders
@@ -61,7 +63,7 @@ Components list:
  - Two push buttons
  - One switch (to cut main power)
 
-![schematic](pics/sst-kicad.png)
+![schematic](pics/schematic.png)
 
 Building the firmware
 =====================
@@ -79,7 +81,7 @@ $ unzip firmware-src.zip
 ```
 
 If you have made changes to the default schematic, you need to adjust GPIOs in
-`~/firmware/pico-w/include/pin_config.h` accordingly, than you can build the
+`~/firmware/pico-w/include/hardware_config.h` accordingly, than you can build the
 firmware:
 
 ```
