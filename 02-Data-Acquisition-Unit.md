@@ -32,11 +32,12 @@ A ***short left press*** will start a session, during which the display will sho
 which of the two sensors are available (e.g. "`REC:F|S`" for both, "`REC:F|.`" for
 fork only). A second ***short left press*** will end the session.
 
-A ***long left press*** will try to upload all not yet uploaded sessions to the
-server specified by `SST_SERVER` and `SST_SERVER_PORT` (default values are my
-own server). During this, the display will show the total number of files to
-upload, which of them is currently being processed, and how many sessions failed
-to import. This status page remains for 3 seconds after upload is finished.
+A ***long left press*** will synchronize time first, than try to upload all not
+yet uploaded sessions to the server specified by `SST_SERVER` and `SST_SERVER_PORT`
+(default values are my own server). During this, the display will show the total
+number of files to upload, which of them is currently being processed, and how
+many sessions failed to import. This status page remains for 3 seconds after
+upload is finished.
 
 A ***short right press*** will send the unit to a low-energy sleep mode, from
 which another ***short right press*** wakes it up.
@@ -53,8 +54,8 @@ TODO
 Components list:
 
  - Raspberry Pi Pico W
- - SSD1306 OLED display (I2C by default, but can be configured for SPI)
- - MicroSD card reader (SPI)
+ - SSD1306 OLED display (I2C by default, can be configured for SPI)
+ - MicroSD card reader (SDIO by default, can be configured for SPI)
  - DS3231 RTC unit (I2C)
  - 2 AS5600 magnetic rotary encoders
  - A battery charger unit (based on e.g. TP4056)
@@ -75,7 +76,7 @@ To build the firmware, first you need to [set up the Pico C SDK](https://datashe
 (Chapter 2.), than download and unpack the sources:
 
 ```
-$ wget https://github.com/sghctoma/sst/releases/download/v0.1.0-alpha/firmware-src.zip -O ~/firmware-src.zip
+$ wget https://github.com/sghctoma/sst/releases/download/v0.2.0-alpha/firmware-src.zip -O ~/firmware-src.zip
 $ cd ~/
 $ unzip firmware-src.zip
 ```
@@ -91,8 +92,9 @@ $ cmake ..
 $ make -j4
 ```
 
-The firmware is built for I2C displays by default. To use SPI, the third line in
-the command block above need to be changed to `cmake -DDISP_PROTO=SPI ..`.
+The firmware is built for I2C displays and SDIO MicroSD card readers by default.
+They can be changed to SPI by passing the `-DDISP_PROTO=SPI` and / or the
+`-DSPI_MICROSD=1` arguments to `cmake`.
 
 When it's done, you can upload the firmware with the following command:
 
