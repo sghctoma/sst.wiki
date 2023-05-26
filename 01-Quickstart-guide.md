@@ -73,7 +73,7 @@ SST_SERVER=sst.sghctoma.com
 SST_SERVER_PORT=557
 ```
 
-When it's done, synchronize the clock (*long right press*), than record a short
+When it's done, synchronize the clock (*long right press*), then record a short
 session (*short left press*, and after a few seconds, another *short left press*).
 When it's done, do a *long left press* to try to upload the session to your
 backend. It will not succeed, because we have not yet created any bike setups,
