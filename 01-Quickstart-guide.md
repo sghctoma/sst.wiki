@@ -11,7 +11,7 @@ to set up all the components:
 
 ```sh
 $ sudo apt install docker-compose
-$ wget https://github.com/sghctoma/sst/releases/download/v0.1.0-alpha/backend-bundle.zip -O /tmp/backend-bundle.zip
+$ wget https://github.com/sghctoma/sst/releases/download/v0.2.0-alpha/backend-bundle.zip -O /tmp/backend-bundle.zip
 $ sudo unzip -d /opt/sst /tmp/backend-bundle.zip
 $ cd /opt/sst
 ```
