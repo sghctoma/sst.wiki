@@ -3,7 +3,8 @@ Intro
 
 The DAQ unit collects data from the sensors, and stores them on a MicroSD
 card. The card is also used to store a configuration file in the root directory
-called `CONFIG` with the following default content:
+called `CONFIG`. If the file does not exist, the following default values wil be
+used:
 
 ```
 SSID=sst
@@ -11,22 +12,34 @@ PSK=changemeplease
 NTP_SERVER=pool.ntp.org
 SST_SERVER=sst.sghctoma.com
 SST_SERVER_PORT=557
+COUNTRY=HU
+TIMEZONE=UTC0
 ```
-
-These default values are also used when the configuration file does not exist.
 
 When started, the display will show a status page with
 
- - the current time (UTC),
+ - the current time,
  - battery status,
  - sensor indicators.
 
 ![daq unit](pics/daq.jpg) 
  
-A ***long press of the right button*** will initiate a time synchronization with
-the time server specified as `NTP_SERVER`. This is done via a WiFi connection
-for which the network name and password are specified in the config file as
-well (`SSID` and `PSK`).
+A ***long press of the right button*** will initiate server mode, which is used
+by the [Sufni.Bridge](https://github.com/sghctoma/Sufni.Bridge) application to
+access session files. A ***short right press*** in this mode will close the
+server.
+
+Starting the server will also initiate time synchronization with the time server
+specified as `NTP_SERVER`. This is done via a WiFi connection for which the
+network name, password and 2-digit country code are specified in the config file
+as well (`SSID`, `PSK` and `COUNTRY`). Session timestamps are stored in UTC, but
+the time displayed is in the time zone specified as the `TIMEZONE` setting. This
+value should either be a valid POSIX time zone string, or a canonical tz
+database time zone name. For canonical names to work, the SD card root directory
+must contain a file called `zones.csv` with name - POSIX zone string mapping.
+Such a file can be downloaded here: [nayarsystems/posix_tz_db](https://raw.githubusercontent.com/nayarsystems/posix_tz_db/master/zones.csv).
+It is important that the CSV file adheres to the proper format (comma as
+separator, double-quote mark as delimiter).
 
 A ***short left press*** will start a session, during which the display will show
 which of the two sensors are available (e.g. "`REC:F|S`" for both, "`REC:F|.`" for
@@ -73,8 +86,8 @@ the next chapter.
 
 The hardware is supposed to to be buildable from off-the-shelf components, so
 there's no PCB design included. Maybe there will be such an option in the future,
-but for now, you have figure out the physical wiring for the components, breakout
-boards you got.
+but for now, you have to figure out the physical wiring for the components,
+breakout boards you got.
 
 Sensors
 -------
@@ -114,7 +127,7 @@ it is needed for the PIO I2C implementation. After setting up the SDK, download
 and unpack the sources:
 
 ```
-$ wget https://github.com/sghctoma/sst/releases/download/v0.2.0-alpha/firmware-src.zip -O ~/firmware-src.zip
+$ wget https://github.com/sghctoma/sst/releases/download/v0.3.0-alpha/firmware-src.zip -O ~/firmware-src.zip
 $ cd ~/
 $ unzip firmware-src.zip
 ```
@@ -161,7 +174,7 @@ clone and build the pico-examples repository from GitHub option checked - this
 will also donwload the `pico-extras` repository (we need it for the PIO I2C
 implementation)
 
-Download and extract the [firmware sources](https://github.com/sghctoma/sst/releases/download/v0.2.0-alpha/firmware-src.zip),
+Download and extract the [firmware sources](https://github.com/sghctoma/sst/releases/download/v0.3.0-alpha/firmware-src.zip),
 then open the `firmware` folder in Visual Studio Code. Make sure to start VSCode
 via the *Pico - Visual Studio Code* Start Menu shortcut - this will set all the
 necessary environment variables.

@@ -11,7 +11,7 @@ to set up all the components:
 
 ```sh
 $ sudo apt install docker-compose
-$ wget https://github.com/sghctoma/sst/releases/download/v0.2.0-alpha/backend-bundle.zip -O /tmp/backend-bundle.zip
+$ wget https://github.com/sghctoma/sst/releases/download/v0.3.0-alpha/backend-bundle.zip -O /tmp/backend-bundle.zip
 $ sudo unzip -d /opt/sst /tmp/backend-bundle.zip
 $ cd /opt/sst
 ```
@@ -71,14 +71,17 @@ PSK=changemeplease
 NTP_SERVER=pool.ntp.org
 SST_SERVER=sst.sghctoma.com
 SST_SERVER_PORT=557
+COUNTRY=HU
+TIMEZONE=Europe/Budapest
 ```
 
-When it's done, synchronize the clock (*long right press*), then record a short
-session (*short left press*, and after a few seconds, another *short left press*).
-When it's done, do a *long left press* to try to upload the session to your
-backend. It will not succeed, because we have not yet created any bike setups,
-but this attempt will record the unit's unique ID, so we will later be able to 
-select it when we create our setup. You can turn off the unit for now.
+When it's done, start the TCP server to synchronize the clock (*long right
+press*), then record a short session (*short left press*, and after a few
+seconds, another *short left press*). When it's done, do a *long left press* to
+try to upload the session to your backend. It will not succeed, because we have
+not yet created any bike setups, but this attempt will record the unit's unique
+ID, so we will later be able to  select it when we create our setup. You can
+turn off the unit for now.
 
 Dashboard
 =========
