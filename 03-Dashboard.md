@@ -131,4 +131,4 @@ Miscellaneous information
 
 A **Leverage ratio** and a **Shock - Wheel** movement graph is also displayed on
 the dashboard as well as the sessions's name and a textbox with arbitrary notes.
-The name and notes can be edited here if you are logged in.
+The name, notes and suspension settings can be edited here if you are logged in.

@@ -11,7 +11,7 @@ to set up all the components:
 
 ```sh
 $ sudo apt install docker-compose
-$ wget https://github.com/sghctoma/sst/releases/download/v0.3.0-alpha/backend-bundle.zip -O /tmp/backend-bundle.zip
+$ wget https://github.com/sghctoma/sst/releases/download/v0.4.0-alpha/backend-bundle.zip -O /tmp/backend-bundle.zip
 $ sudo unzip -d /opt/sst /tmp/backend-bundle.zip
 $ cd /opt/sst
 ```
@@ -75,13 +75,26 @@ COUNTRY=HU
 TIMEZONE=Europe/Budapest
 ```
 
-When it's done, start the TCP server to synchronize the clock (*long right
-press*), then record a short session (*short left press*, and after a few
-seconds, another *short left press*). When it's done, do a *long left press* to
-try to upload the session to your backend. It will not succeed, because we have
-not yet created any bike setups, but this attempt will record the unit's unique
-ID, so we will later be able to  select it when we create our setup. You can
-turn off the unit for now.
+When it's done, turn the device on. The first time you do this, you need to
+calibrate the sensor(s):
+
+1. When the unit displays `CAL_EXP`, extend both the shock and fork (e.g. lift
+the bike up) and press the *left button*.
+2. The unit will now display `CAL_COMP`. Compress both suspensions (e.g. sit on
+the bike), and press the *left button* again. This concludes the sensor
+calibration.
+
+After this, you can synchronize the unit's clock by starting the TCP server (*long
+right press*). When the display shows the `SERVER ON` message, you can close the
+server with a *short right press*.
+
+If you plan to use the web-based dashboard, you will need to record the device's
+unique ID. To do this, record a short session (*short left press*, and after a
+few seconds, another *short left press*). When it's done, do a *long left press*
+to try to upload the session to your backend. It will not succeed, because we
+have not yet created any bike setups, but this attempt will record the unique ID,
+so we will later be able to select it when we create our setup. You can turn off
+the unit for now.
 
 Dashboard
 =========

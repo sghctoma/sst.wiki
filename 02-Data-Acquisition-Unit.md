@@ -16,7 +16,21 @@ COUNTRY=HU
 TIMEZONE=UTC0
 ```
 
-When started, the display will show a status page with
+The first time the device is turned on, sensor(s) need to be calibrated, so that
+the device knows their initial angle that corresponds to the maximum travel as
+well as the rotation direction.
+
+1. When the unit displays `CAL_EXP`, extend both the shock and fork (e.g. lift
+the bike up) and press the ***left button***.
+2. The unit will now display `CAL_COMP`. Compress both suspensions (e.g. sit on
+the bike), and press the ***left button*** again.
+
+This concludes the sensor calibration. If you need to recalibrate the device,
+hold the ***left button*** while turning it on. This will restart the calibration
+sequence described above.
+
+After calibration (and on subsequent starts), the display will show a status page
+with
 
  - the current time,
  - battery status,
@@ -121,13 +135,13 @@ Building the firmware
 Linux
 -----
 
-To build the firmware, first you need to [set up the Pico C SDK](https://datasheets.raspberrypi.com/pico/getting-started-with-pico.pdf)
+To build the firmware, first you need to [set up version 2.0 of the Pico C SDK](https://datasheets.raspberrypi.com/pico/getting-started-with-pico.pdf)
 (Chapter 2.). Make sure your don't leave the `pico-extras` repository out, since
 it is needed for the PIO I2C implementation. After setting up the SDK, download
 and unpack the sources:
 
 ```
-$ wget https://github.com/sghctoma/sst/releases/download/v0.3.0-alpha/firmware-src.zip -O ~/firmware-src.zip
+$ wget https://github.com/sghctoma/sst/releases/download/v0.4.0-alpha/firmware-src.zip -O ~/firmware-src.zip
 $ cd ~/
 $ unzip firmware-src.zip
 ```
@@ -174,7 +188,7 @@ clone and build the pico-examples repository from GitHub option checked - this
 will also donwload the `pico-extras` repository (we need it for the PIO I2C
 implementation)
 
-Download and extract the [firmware sources](https://github.com/sghctoma/sst/releases/download/v0.3.0-alpha/firmware-src.zip),
+Download and extract the [firmware sources](https://github.com/sghctoma/sst/releases/download/v0.4.0-alpha/firmware-src.zip),
 then open the `firmware` folder in Visual Studio Code. Make sure to start VSCode
 via the *Pico - Visual Studio Code* Start Menu shortcut - this will set all the
 necessary environment variables.
