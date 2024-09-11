@@ -124,6 +124,9 @@ below show which measurement each parameter belongs to.
 
 ![calibration](pics/calibration.png)
 
+The system can also handle the traditional linear potentiometer-based distance sensors using the `linear-potmeter` type calibration. This requires two input values: `resolution` is the resolution of the ADC in bits (12 for the Pico), and `stroke` is the maximum measurable distance of the potentiometer. Please refer to the [02 Data Acquisition Unit](https://github.com/sghctoma/sst/wiki/02-Data-Acquisition-Unit)
+wiki page on how to build the firmware to support this.
+
 We need to give some information on the bike itself as well. Head angle and
 suspension strokes are self-explanatory, and the leverage ratio should be given
 as a CSV files that contains either wheel travel - leverage ratio, or shock

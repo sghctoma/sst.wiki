@@ -106,6 +106,13 @@ breakout boards you got.
 Sensors
 -------
 
+The project was built with the rotational sensors in mind, but both the firmware
+and the backend components can handle the more traditional linear potentiometer-based
+sensors as well. It is even possible to mix them, e.g. linear sensor on the fork
+and AS5600 on the shock.
+
+### Option 1 - AS5600
+
 For the sensors, you will need 2 AS5600 magnetic rotary encoders, and you need
 to  connect their I2C pins to the 4-pin connectors. As of yet, there is no design
 for universal mounts, so you will need to get creative.
@@ -128,6 +135,12 @@ to be put at the frame pivot, and you will need all three sides of the triangle
 at maximum expansion for calibration.
 
 ![calibration](pics/calibration.png)
+
+### Option 2 - Linear potentiometer
+
+These just need to be connected to the Pico's `GND`, `3V3` output and `ADC0` or
+`ADC2`. If you want to change the default desing, the ADC to use can be configured
+in `~/firmware/src/fw/hardware_config.h`.
 
 Building the firmware
 =====================
@@ -153,17 +166,22 @@ firmware:
 ```
 $ cd ~/firmware
 $ cmake --preset default
-$ cd build/default
-$ make -j4
+$ cmake --build --preset default
 ```
 
-The firmware is built for I2C displays and SDIO MicroSD card readers with the
-`default` preset. There are three other presets if you want to use SPI for
-either of both:
+The firmware is built for I2C displays, SDIO MicroSD card readers and AS5600
+sensors for both fork and shock with the `default` preset. There are presets
+for all possible combinations of these components named using the following
+pattern: `{card_type}`-`{display_type}`-`{fork_sensor_type}`-`{shock_sensor_type}`.
+Debug presets have an additional `-debug` suffix. The possible values for
+those placeholders are:
 
- - `spi_display`: SPI display, SDIO MicroSD card (output: `build/spi_display` directory)
- - `spi_microsd`: I2C display, SPI MicroSD card (output: `build/spi_microsd` directory)
- - `spi_display_microsd`: SPI display, SPI MicroSD card (output: `build/spi_display_microsd` directory)
+ - card type: `spi_card` and `sdio_card`
+ - display type: `spi_disp` and `i2c_disp`
+ - fork sensor type: `as5600_fork` and `linear_fork`
+ - shock sensor type: `as5600_shock` and `linear_shock`
+
+You can get a full list of presets with the `cmake --list-presets` command.
 
 When the build is done, you need to plug the Pico in to a USB port while keeping
 the `BOOTSEL` button pushed. You can then mount the Pico as a mass storage
@@ -174,8 +192,8 @@ boot.
 Alternatively, you can use the `picotool` command when the Pico is attached in
 `BOOTSEL` mode:
 
-```
-$ sudo picotool load ~/firmware/build/default/sufni-suspension-telemetry.uf2
+``` txt
+$ sudo picotool load ~/firmware/build/release/default/sufni-suspension-telemetry.uf2
 ```
 
 Windows
@@ -193,8 +211,9 @@ then open the `firmware` folder in Visual Studio Code. Make sure to start VSCode
 via the *Pico - Visual Studio Code* Start Menu shortcut - this will set all the
 necessary environment variables.
 
-You will need to select one of the 4 configuration presets depending on what
-kind of display (I2C or SPI) and MicroSD reader (SDIO or SPI) you use.
+You will need to select one of the configuration presets depending on what kind
+of display (I2C or SPI), MicroSD reader (SDIO or SPI) and sensors (AS5600 or
+linear potentiometer) you use.
 
 ![CMake presets](pics/presets-vscode.png)
 
