@@ -90,7 +90,8 @@ To build the DAQ unit, you will need the following components:
  - A P-channel MOSFET (DMG2305UX recommended by Raspberry)
  - Two push buttons
  - One switch (to cut main power)
- - Two 4-pin connectors for the sensors (I'm using JWPF connectors)
+ - Two connectors (e.g. JWPF) for the sensors (4-pin for AS5600, 3-pin for potentiometer sensors)
+ - (only for potentiometer sensors) MCP6002 operation amplifier
 
 The schematic below shows the default PIN arrangement - if you solder everything
 together according to it, you won't have to modify the firmware source code in
@@ -138,9 +139,12 @@ at maximum expansion for calibration.
 
 ### Option 2 - Linear potentiometer
 
-These just need to be connected to the Pico's `GND`, `3V3` output and `ADC0` or
-`ADC2`. If you want to change the default desing, the ADC to use can be configured
-in `~/firmware/src/fw/hardware_config.h`.
+These just need to be connected to the Pico's `AGND`, `3V3` output, and the opamp's
+pins indicated on the schematic. If you want to change the default design, the ADC
+to use can be configured in `~/firmware/src/fw/hardware_config.h`.
+
+**NOTE**: with linear potentiometers, the sensor indicators on the status screen
+will always indicate the presence of sensors, even when they are not connected.
 
 Building the firmware
 =====================
