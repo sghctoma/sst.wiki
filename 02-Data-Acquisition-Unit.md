@@ -163,9 +163,18 @@ $ cd ~/
 $ unzip firmware-src.zip
 ```
 
+[!NOTE]
 If you have made changes to the default schematic, you need to adjust GPIOs in
-`~/firmware/src/fw/hardware_config.h` accordingly, then you can build the
-firmware:
+`~/firmware/src/fw/hardware_config.h` accordingly.
+
+![NOTE]
+The default baud rate for SPI MicroSD cards is 25 MHz, which might be too high
+for some cards/readers/wirings. In case you experience problems with the card
+(e.g. `CARD ERR` message, occasional freezes, or CRC erro messages in the
+serial console), trying a lower `BAUD_RATE` value in
+`~/firmware/src/fw/hardware_config.h` might solve them.
+
+The next step is building the firmware:
 
 ```
 $ cd ~/firmware
@@ -214,6 +223,17 @@ Download and extract the [firmware sources](https://github.com/sghctoma/sst/rele
 then open the `firmware` folder in Visual Studio Code. Make sure to start VSCode
 via the *Pico - Visual Studio Code* Start Menu shortcut - this will set all the
 necessary environment variables.
+
+[!NOTE]
+If you have made changes to the default schematic, you need to adjust GPIOs in
+`~/firmware/src/fw/hardware_config.h` accordingly.
+
+![NOTE]
+The default baud rate for SPI MicroSD cards is 25 MHz, which might be too high
+for some cards/readers/wirings. In case you experience problems with the card
+(e.g. `CARD ERR` message, occasional freezes, or CRC erro messages in the
+serial console), trying a lower `BAUD_RATE` value in
+`~/firmware/src/fw/hardware_config.h` might solve them.
 
 You will need to select one of the configuration presets depending on what kind
 of display (I2C or SPI), MicroSD reader (SDIO or SPI) and sensors (AS5600 or
