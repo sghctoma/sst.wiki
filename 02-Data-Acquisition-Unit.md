@@ -143,7 +143,7 @@ These just need to be connected to the Pico's `AGND`, `3V3` output, and the opam
 pins indicated on the schematic. If you want to change the default design, the ADC
 to use can be configured in `~/firmware/src/fw/hardware_config.h`.
 
-**NOTE**: with linear potentiometers, the sensor indicators on the status screen
+**📝 NOTE:**: with linear potentiometers, the sensor indicators on the status screen
 will always indicate the presence of sensors, even when they are not connected.
 
 Building the firmware
@@ -163,11 +163,11 @@ $ cd ~/
 $ unzip firmware-src.zip
 ```
 
-[!NOTE]
+**📝 NOTE:**
 If you have made changes to the default schematic, you need to adjust GPIOs in
 `~/firmware/src/fw/hardware_config.h` accordingly.
 
-![NOTE]
+**📝 NOTE:**
 The default baud rate for SPI MicroSD cards is 25 MHz, which might be too high
 for some cards/readers/wirings. In case you experience problems with the card
 (e.g. `CARD ERR` message, occasional freezes, or CRC erro messages in the
@@ -224,11 +224,11 @@ then open the `firmware` folder in Visual Studio Code. Make sure to start VSCode
 via the *Pico - Visual Studio Code* Start Menu shortcut - this will set all the
 necessary environment variables.
 
-[!NOTE]
+**📝 NOTE:**
 If you have made changes to the default schematic, you need to adjust GPIOs in
 `~/firmware/src/fw/hardware_config.h` accordingly.
 
-![NOTE]
+**📝 NOTE:**
 The default baud rate for SPI MicroSD cards is 25 MHz, which might be too high
 for some cards/readers/wirings. In case you experience problems with the card
 (e.g. `CARD ERR` message, occasional freezes, or CRC erro messages in the
